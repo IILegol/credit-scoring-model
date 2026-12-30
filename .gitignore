@@ -1,0 +1,48 @@
+# Виртуальные окружения Python
+.venv/
+.venv312/
+venv/
+env/
+
+# Временные файлы Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Настройки редакторов
+.idea/
+.vscode/
+
+# Тестирование
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Локальное хранилище DVC
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+dvc_storage/
+
+# Переменные окружения
+.env
+.env.*
+
+# Логи
+*.log
+logs/

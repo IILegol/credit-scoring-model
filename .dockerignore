@@ -1,0 +1,51 @@
+# Виртуальные окружения
+.venv/
+.venv312/
+venv/
+env/
+
+# Git
+.git/
+.github/
+.gitignore
+
+# DVC
+.dvc/
+*.dvc
+dvc_storage/
+
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Среда разработки
+.vscode/
+.idea/
+.DS_Store
+
+# Jupyter Notebook
+notebooks/
+.ipynb_checkpoints/
+
+# Тестирование
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Данные и отчеты
+data/raw/
+data/processed/
+reports/
+
+# Локальные настройки
+.env
+.env.*
+*.log

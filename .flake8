@@ -1,0 +1,15 @@
+[flake8]
+max-line-length = 100
+extend-ignore = E203,W503
+exclude =
+    .git,
+    .venv,
+    .venv312,
+    __pycache__,
+    .ipynb_checkpoints,
+    .pytest_cache,
+    .dvc,
+    mlruns,
+    mlartifacts,
+    build,
+    dist
