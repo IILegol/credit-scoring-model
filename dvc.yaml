@@ -4,15 +4,60 @@ stages:
     cmd: python -m src.data.make_dataset
 
     deps:
-      - data/raw/UCI_Credit_Card.csv
-      - src/data/make_dataset.py
-      - src/data/validation.py
-      - requirements.txt
+    - data/raw/UCI_Credit_Card.csv
+    - src/data/make_dataset.py
+    - src/data/validation.py
+    - requirements.txt
 
     params:
-      - prepare.test_size
-      - prepare.random_state
+    - prepare.test_size
+    - prepare.random_state
 
     outs:
-      - data/processed/train.csv
-      - data/processed/test.csv
+    - data/processed/train.csv
+    - data/processed/test.csv
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - data/processed/train.csv
+    - requirements.txt
+    - src/features/build_features.py
+    - src/models/evaluate.py
+    - src/models/experiments.py
+    - src/models/pipeline.py
+    - src/models/plots.py
+    - src/models/tracking.py
+    - src/models/train.py
+    params:
+    - train
+    outs:
+    - models/selection
+    - reports/metrics/cv_comparison.csv:
+        cache: false
+  threshold:
+    cmd: python -m src.models.threshold
+    deps:
+    - models/selection
+    - requirements.txt
+    - src/models/evaluate.py
+    - src/models/threshold.py
+    outs:
+    - models/threshold.json
+  evaluate:
+    cmd: python -m src.models.holdout
+    deps:
+    - data/processed/test.csv
+    - models/selection
+    - models/threshold.json
+    - requirements.txt
+    - src/features/build_features.py
+    - src/models/evaluate.py
+    - src/models/holdout.py
+    - src/models/plots.py
+    - src/models/tracking.py
+    outs:
+    - reports/figures/holdout:
+        cache: false
+    metrics:
+    - reports/metrics/test_metrics.json:
+        cache: false

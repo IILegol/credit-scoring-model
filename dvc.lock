@@ -32,3 +32,176 @@ stages:
       hash: md5
       md5: a2d14978edfa15fd683ffe83018b0980
       size: 2782455
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: a2d14978edfa15fd683ffe83018b0980
+      size: 2782455
+    - path: requirements.txt
+      hash: md5
+      md5: 06b5655c3b2911eb029dd999c4a58297
+      size: 899
+    - path: src/features/build_features.py
+      hash: md5
+      md5: ca6f4d632955374dd27fbbe48e7b7160
+      size: 3384
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 6e716a65087ecbee3fa976c6da22cf8b
+      size: 2756
+    - path: src/models/experiments.py
+      hash: md5
+      md5: e27e1bba0aad21457a5458bb7d12f01f
+      size: 2415
+    - path: src/models/pipeline.py
+      hash: md5
+      md5: 833653cc303c1884ba787a41c190a638
+      size: 2917
+    - path: src/models/plots.py
+      hash: md5
+      md5: b085856fcdcf46c66eb34986115c4bde
+      size: 4838
+    - path: src/models/tracking.py
+      hash: md5
+      md5: 2a59621aa1afeec641e201691b38d30a
+      size: 3050
+    - path: src/models/train.py
+      hash: md5
+      md5: 35e0332179d017e7002032c381d2bd89
+      size: 5227
+    params:
+      params.yaml:
+        train:
+          random_state: 42
+          cv_folds: 3
+          n_jobs: 2
+          experiments:
+            logistic_baseline:
+              model: logistic
+              grid: {}
+            logistic_balanced:
+              model: logistic
+              grid:
+                class_weight:
+                - balanced
+            logistic_tuned:
+              model: logistic
+              grid:
+                C:
+                - 0.01
+                - 0.1
+                - 10.0
+            random_forest:
+              model: forest
+              grid:
+                max_depth:
+                - 8
+                - 
+                min_samples_leaf:
+                - 5
+                - 20
+            gradient_boosting:
+              model: boosting
+              grid:
+                max_depth:
+                - 2
+                - 3
+                learning_rate:
+                - 0.05
+                - 0.1
+            hist_gradient_boosting:
+              model: hist
+              grid:
+                max_leaf_nodes:
+                - 15
+                - 31
+                l2_regularization:
+                - 0.0
+                - 1.0
+    outs:
+    - path: models/selection
+      hash: md5
+      md5: 010024db411d55b59199da0f3b0b37f6.dir
+      size: 4554268
+      nfiles: 2
+    - path: reports/metrics/cv_comparison.csv
+      hash: md5
+      md5: 97d78762b61e7a28d4d42cfa2dcc74d4
+      size: 1355
+  threshold:
+    cmd: python -m src.models.threshold
+    deps:
+    - path: models/selection
+      hash: md5
+      md5: 010024db411d55b59199da0f3b0b37f6.dir
+      size: 4554268
+      nfiles: 2
+    - path: requirements.txt
+      hash: md5
+      md5: 06b5655c3b2911eb029dd999c4a58297
+      size: 899
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 6e716a65087ecbee3fa976c6da22cf8b
+      size: 2756
+    - path: src/models/threshold.py
+      hash: md5
+      md5: aa4f776b6ce9a6a4bb1c283de1e34264
+      size: 2818
+    outs:
+    - path: models/threshold.json
+      hash: md5
+      md5: 1d9b6d04c699e24d7b0897b5d3dd853a
+      size: 677
+  evaluate:
+    cmd: python -m src.models.holdout
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 036288fad0331c6e20dd5fce7a6644e3
+      size: 696070
+    - path: models/selection
+      hash: md5
+      md5: 010024db411d55b59199da0f3b0b37f6.dir
+      size: 4554268
+      nfiles: 2
+    - path: models/threshold.json
+      hash: md5
+      md5: 1d9b6d04c699e24d7b0897b5d3dd853a
+      size: 677
+    - path: requirements.txt
+      hash: md5
+      md5: 06b5655c3b2911eb029dd999c4a58297
+      size: 899
+    - path: src/features/build_features.py
+      hash: md5
+      md5: ca6f4d632955374dd27fbbe48e7b7160
+      size: 3384
+    - path: src/models/evaluate.py
+      hash: md5
+      md5: 6e716a65087ecbee3fa976c6da22cf8b
+      size: 2756
+    - path: src/models/holdout.py
+      hash: md5
+      md5: 214396e2f60ecd2b7c8fb827b3cbc236
+      size: 3944
+    - path: src/models/plots.py
+      hash: md5
+      md5: b085856fcdcf46c66eb34986115c4bde
+      size: 4838
+    - path: src/models/tracking.py
+      hash: md5
+      md5: 2a59621aa1afeec641e201691b38d30a
+      size: 3050
+    outs:
+    - path: reports/figures/holdout
+      hash: md5
+      md5: 575b03b24a91942ab383b2baa8243b2e.dir
+      size: 273089
+      nfiles: 4
+    - path: reports/metrics/test_metrics.json
+      hash: md5
+      md5: d027d034aba17af7104ff8de3ec1ca2f
+      size: 370
