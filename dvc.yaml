@@ -1,0 +1,18 @@
+stages:
+  # Подготовка и валидация исходных данных
+  prepare:
+    cmd: python -m src.data.make_dataset
+
+    deps:
+      - data/raw/UCI_Credit_Card.csv
+      - src/data/make_dataset.py
+      - src/data/validation.py
+      - requirements.txt
+
+    params:
+      - prepare.test_size
+      - prepare.random_state
+
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
