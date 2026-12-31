@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "rows": 30000,
+  "columns": 25,
+  "statistics": {
+    "evaluated_expectations": 78,
+    "successful_expectations": 78,
+    "unsuccessful_expectations": 0,
+    "success_percent": 100.0
+  },
+  "failures": []
+}
