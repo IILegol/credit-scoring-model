@@ -1,0 +1,31 @@
+{
+  "train_rows": 24000,
+  "rows_per_scenario": 1000,
+  "requests": 2000,
+  "seed": 42,
+  "warning": 0.1,
+  "critical": 0.25,
+  "model_threshold": 0.25839169224648323,
+  "changes": {
+    "AGE": "+10, max 100",
+    "LIMIT_BAL": "x0.5",
+    "PAY_0": "min 2"
+  },
+  "scenarios": {
+    "control": {
+      "warnings": [],
+      "drift": [],
+      "pd_psi": 0.01000169954175825
+    },
+    "shifted": {
+      "warnings": [],
+      "drift": [
+        "LIMIT_BAL",
+        "AGE",
+        "PAY_0",
+        "default_probability"
+      ],
+      "pd_psi": 4.972683692659408
+    }
+  }
+}
