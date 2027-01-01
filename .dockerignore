@@ -49,3 +49,11 @@ reports/
 .env
 .env.*
 *.log
+
+# Промежуточные результаты обучения
+models/selection/oof.csv
+
+# Результаты измерения покрытия
+coverage.xml
+.coverage.*
+ci-output/

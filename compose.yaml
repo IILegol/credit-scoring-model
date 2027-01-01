@@ -1,0 +1,20 @@
+name: credit-scoring-model
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: credit-scoring-pd-api:1.0
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL

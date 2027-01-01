@@ -1,0 +1,13 @@
+# Обработка данных
+numpy==1.26.4
+pandas==2.1.4
+scipy==1.14.1
+
+# Загрузка модели и прогнозирование
+scikit-learn==1.6.1
+joblib==1.4.2
+
+# REST API
+fastapi==0.170.8
+uvicorn==0.58.0
+pydantic==2.14.4
